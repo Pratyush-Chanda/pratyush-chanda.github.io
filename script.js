@@ -1,37 +1,76 @@
-const root = document.documentElement;
-const tabs = [...document.querySelectorAll('.tab')];
-const panels = [...document.querySelectorAll('[data-panel-content]')];
-const themeToggle = document.querySelector('.theme-toggle');
+const tabs = [...document.querySelectorAll(".tab")];
+const panels = [...document.querySelectorAll("[data-panel-content]")];
+
+let activePanel = panels.find((panel) => panel.classList.contains("is-active"));
+let transitionTimer = null;
 
 function setPanel(name) {
-  const next = panels.find((panel) => panel.dataset.panelContent === name);
-  if (!next || next.classList.contains('is-active')) return;
-  const current = panels.find((panel) => panel.classList.contains('is-active'));
-  if (current) {
-    current.classList.add('is-exiting');
-    window.setTimeout(() => {
-      current.hidden = true;
-      current.classList.remove('is-active', 'is-exiting');
-    }, 360);
+  const nextPanel = panels.find((panel) => panel.dataset.panelContent === name);
+  if (!nextPanel || nextPanel === activePanel) return;
+
+  if (transitionTimer !== null) {
+    window.clearTimeout(transitionTimer);
+    transitionTimer = null;
   }
-  next.hidden = false;
-  requestAnimationFrame(() => next.classList.add('is-active'));
-  tabs.forEach((tab) => {
-    const active = tab.dataset.panel === name;
-    tab.classList.toggle('is-active', active);
-    tab.setAttribute('aria-selected', String(active));
+
+  const previousPanel = activePanel;
+
+  // Immediately discard any panel left over from an interrupted transition.
+  panels.forEach((panel) => {
+    if (panel !== previousPanel && panel !== nextPanel) {
+      panel.hidden = true;
+      panel.classList.remove("is-active", "is-exiting");
+    }
   });
+
+  if (previousPanel) {
+    previousPanel.hidden = false;
+    previousPanel.classList.remove("is-active");
+    previousPanel.classList.add("is-exiting");
+  }
+
+  nextPanel.hidden = false;
+  nextPanel.classList.remove("is-exiting");
+  nextPanel.classList.add("is-active");
+  activePanel = nextPanel;
+
+  tabs.forEach((tab) => {
+    const selected = tab.dataset.panel === name;
+    tab.classList.toggle("is-active", selected);
+    tab.setAttribute("aria-selected", String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+  });
+
+  if (previousPanel) {
+    transitionTimer = window.setTimeout(() => {
+      if (activePanel !== previousPanel) {
+        previousPanel.hidden = true;
+        previousPanel.classList.remove("is-exiting", "is-active");
+      }
+      transitionTimer = null;
+    }, 400);
+  }
 }
 
-tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => setPanel(tab.dataset.panel));
-  tab.addEventListener('keydown', (event) => {
-    if (!['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
+tabs.forEach((tab) => {
+  tab.addEventListener("click", () => setPanel(tab.dataset.panel));
+  tab.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
     event.preventDefault();
-    const nextIndex = event.key === 'ArrowRight' ? (index + 1) % tabs.length : (index - 1 + tabs.length) % tabs.length;
-    tabs[nextIndex].focus();
-    setPanel(tabs[nextIndex].dataset.panel);
+
+    const currentIndex = tabs.indexOf(event.currentTarget);
+    const offset = event.key === "ArrowRight" ? 1 : -1;
+    const nextIndex = (currentIndex + offset + tabs.length) % tabs.length;
+    const nextTab = tabs[nextIndex];
+
+    nextTab.focus();
+    setPanel(nextTab.dataset.panel);
   });
 });
 
-document.querySelectorAll('[data-go]').forEach((button) => button.addEventListener('click', () => setPanel(button.dataset.go)));
+document.querySelectorAll("[data-go]").forEach((control) => {
+  control.addEventListener("click", (event) => {
+    if (control instanceof HTMLAnchorElement) event.preventDefault();
+    setPanel(control.dataset.go);
+  });
+});

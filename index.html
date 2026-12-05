@@ -3,20 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#cbdce7" />
-    <meta name="description" content="Pratyush Chanda — technology enthusiast exploring systems, prototypes and open computing." />
+    <meta name="theme-color" content="#0e0f12" />
+    <meta name="description" content="Pratyush Chanda — exploring Linux, operating systems, Android firmware and open, repairable computing." />
     <title>Pratyush Chanda — Systems Curious</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
     <main class="canvas" id="home">
       <div class="grain" aria-hidden="true"></div>
+
       <header class="topbar">
-        <a class="wordmark" href="#home" aria-label="Pratyush Chanda home"><span class="wordmark-line"></span>PRATYUSH CHANDA</a>
+        <a class="wordmark" href="#home" data-go="home" aria-label="Pratyush Chanda home">
+          <span class="wordmark-line"></span>PRATYUSH CHANDA
+        </a>
         <nav class="tabs" aria-label="Page sections" role="tablist">
-          <button class="tab is-active" id="tab-home" role="tab" aria-selected="true" aria-controls="panel-home" data-panel="home">home</button>
-          <button class="tab" id="tab-about" role="tab" aria-selected="false" aria-controls="panel-about" data-panel="about">about</button>
-          <button class="tab" id="tab-focus" role="tab" aria-selected="false" aria-controls="panel-focus" data-panel="focus">focus</button>
+          <button class="tab is-active" id="tab-home" role="tab" aria-selected="true" aria-controls="panel-home" data-panel="home" tabindex="0">home</button>
+          <button class="tab" id="tab-about" role="tab" aria-selected="false" aria-controls="panel-about" data-panel="about" tabindex="-1">about</button>
+          <button class="tab" id="tab-focus" role="tab" aria-selected="false" aria-controls="panel-focus" data-panel="focus" tabindex="-1">focus</button>
         </nav>
       </header>
 
@@ -26,12 +29,21 @@
             <div class="hero-copy">
               <p class="eyebrow">PRATYUSH CHANDA <span>/</span> TECHNOLOGY ENTHUSIAST</p>
               <h1>Curious about<br /><em>what’s underneath.</em></h1>
-              <p class="intro">Linux, alternative operating systems, privacy-oriented computing and software ideas built with AI-assisted experimentation.</p>
-              <div class="hero-actions"><a class="button button-primary" href="https://github.com/Pratyush-Chanda" target="_blank" rel="noreferrer">View GitHub <span>↗</span></a><button class="button button-ghost panel-link" type="button" data-go="focus">Explore focus <span>→</span></button></div>
+              <p class="intro">Linux, alternative operating systems, Android firmware and privacy-oriented computing. I like exploring how systems work and what can be changed.</p>
+              <div class="hero-actions">
+                <a class="button button-primary" href="https://github.com/Pratyush-Chanda" target="_blank" rel="noreferrer">View GitHub <span>↗</span></a>
+                <button class="button button-ghost" type="button" data-go="focus">Explore focus <span>→</span></button>
+              </div>
             </div>
+
             <div class="portrait-orbit" aria-label="Pratyush Chanda profile image">
-              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-              <figure class="portrait-card glass-card"><div class="card-bar"><span>PROFILE_001</span><span class="status-dot">● online</span></div><img src="https://avatars.githubusercontent.com/u/291732513?v=4" alt="Pratyush Chanda's GitHub profile avatar" /><figcaption><span>open systems</span><strong>01 / curious</strong></figcaption></figure>
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <figure class="portrait-card glass-card">
+                <div class="card-bar"><span>PROFILE_001</span><span class="status-dot">● online</span></div>
+                <img src="https://avatars.githubusercontent.com/u/291732513?v=4" alt="Pratyush Chanda's GitHub profile avatar" />
+                <figcaption><span>open systems</span><strong>01 / curious</strong></figcaption>
+              </figure>
               <div class="mini-card mini-focus glass-card"><span>FOCUS</span><strong>AI-assisted<br />prototypes</strong><i>↗</i></div>
               <div class="mini-card mini-hardware glass-card"><span>LONG VIEW</span><strong>repairable<br />hardware</strong><i>↗</i></div>
             </div>
@@ -40,18 +52,95 @@
 
         <section class="panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" data-panel-content="about" hidden>
           <div class="about-layout">
-            <article class="glass-card about-intro"><p class="eyebrow">ABOUT / THE SHORT VERSION</p><h2>A technology enthusiast following the questions behind the interface.</h2><p class="body-copy">I explore Linux, alternative operating systems, Android firmware and privacy-oriented computing. My curiosity tends to start with a simple question: what is this layer doing, can it be changed, and what would a more open alternative look like?</p><div class="quote-mark">“</div></article>
-            <div class="about-side"><article class="glass-card about-note"><span class="tile-label">CURRENT PROFILE</span><strong>Systems curious<br />conceptually hands-on</strong><p>Most projects begin as AI-assisted or vibe-coded experiments, then become invitations to learn the underlying system properly.</p></article><div class="stat-grid"><article class="glass-card stat-card"><strong>01</strong><span>year with Void Linux as a daily driver</span></article><article class="glass-card stat-card"><strong>03</strong><span>Linux distributions daily-driven</span></article><article class="glass-card stat-card stat-wide"><strong>∞</strong><span>layers left to understand</span></article></div></div>
+            <article class="glass-card about-card about-intro">
+              <p class="eyebrow">ABOUT / THE SHORT VERSION</p>
+              <h2>Interested in what happens beneath the interface.</h2>
+              <p class="body-copy">I explore Linux, alternative operating systems, Android firmware and privacy-oriented computing. I enjoy understanding how a system works, experimenting with its moving parts, and finding more open or repairable approaches.</p>
+              <span class="about-index">PRATYUSH CHANDA · NOTES ON TECHNOLOGY</span>
+            </article>
+
+            <article class="glass-card about-card about-note">
+              <span class="tile-label">WHAT KEEPS ME CURIOUS</span>
+              <h3>Understand it.<br />Change it.<br />Keep it open.</h3>
+              <p>I’m interested in the layers behind the interface, not just the finished product.</p>
+            </article>
+
+            <article class="glass-card about-card about-linux">
+              <span class="tile-label">LINUX DAILY DRIVERS</span>
+              <strong class="system-list">Void · Artix · Nobara</strong>
+              <p>Void Linux was my longest-used daily driver, for approximately a year. I have also daily-driven Artix Linux and Nobara.</p>
+            </article>
+
+            <article class="glass-card about-card about-android">
+              <span class="tile-label">ANDROID / FIRMWARE</span>
+              <h3>Boot processes, firmware and recovery.</h3>
+              <p>On an ASUS Zenfone Max Pro M2, I explored boot behaviour, splash assets, custom-ROM work and Qualcomm EDL recovery workflows.</p>
+            </article>
+
+            <article class="glass-card about-card about-hardware">
+              <span class="tile-label">LONG-TERM DIRECTION</span>
+              <h3>More open, repairable computing.</h3>
+              <p>I’m interested in affordable, developer-friendly development boards and smartphones, with good documentation, repairability and support for alternative operating systems.</p>
+              <span class="architecture-tags">ARM <i>·</i> RISC-V <i>·</i> x86_64</span>
+            </article>
+
+            <article class="glass-card about-card about-learning">
+              <span class="tile-label">CURRENT FOUNDATION</span>
+              <h3>Still learning the fundamentals.</h3>
+              <p>Python: basic knowledge. Embedded development: explored conceptually, but I have not yet built a physical embedded project.</p>
+            </article>
           </div>
         </section>
 
         <section class="panel" id="panel-focus" role="tabpanel" aria-labelledby="tab-focus" data-panel-content="focus" hidden>
-          <div class="focus-heading"><div><p class="eyebrow">FOCUS / WHAT I KEEP RETURNING TO</p><h2>A small index of the things worth opening up.</h2></div><p class="panel-note">The list is wider than a résumé. It records attention, not mastery.</p></div>
-          <div class="focus-grid"><article class="glass-card focus-card focus-blue"><span class="focus-number">01</span><h3>Linux<br />configured by hand</h3><p>Window management, login managers, Bash utilities, services, networking, permissions and desktop customisation.</p><span class="focus-link">FIELD NOTE ↗</span></article><article class="glass-card focus-card focus-photo"><span class="focus-number">02</span><h3>Operating systems<br />as material</h3><p>Arch, Fedora, Ubuntu, Mint, ReactOS, MS-DOS, OS/2, Haiku, Visopsys, KolibriOS and more.</p><span class="focus-link">SYSTEMS MAP ↗</span></article><article class="glass-card focus-card focus-yellow"><span class="focus-number">03</span><h3>Ideas, prototyped<br />quickly</h3><p>Most personal software projects use AI-assisted or vibe-coded implementation. The ideas are mine; the code still needs learning and care.</p><span class="focus-link">VIBE-CODED PROTOTYPE ↗</span></article><article class="glass-card focus-card focus-white"><span class="focus-number">04</span><h3>The long view<br />is hardware.</h3><p>Affordable, developer-friendly and repairable boards and smartphones with open documentation.</p><span class="focus-link">ARM · RISC-V · x86_64</span></article></div>
+          <div class="focus-heading">
+            <div>
+              <p class="eyebrow">FOCUS / WHAT I KEEP RETURNING TO</p>
+              <h2>A small index of the things worth opening up.</h2>
+            </div>
+            <p class="panel-note">Interests and hands-on experiments, not a claim of mastery.</p>
+          </div>
+
+          <div class="focus-grid">
+            <article class="glass-card focus-card focus-blue">
+              <span class="focus-number">01</span>
+              <h3>Linux, configured and explored.</h3>
+              <p>Window managers, login managers, GRUB, startup scripts, Bash utilities, services, networking and permissions. I have also experimented with package building and compiling from source.</p>
+              <span class="focus-link">LINUX / CONFIGURATION</span>
+            </article>
+
+            <article class="glass-card focus-card focus-photo">
+              <span class="focus-number">02</span>
+              <h3>Operating systems beyond the usual choices.</h3>
+              <p>Exploration has included Fedora, Ubuntu, Linux Mint, ReactOS, Haiku, OS/2, KolibriOS, Android-x86, Bliss OS and other systems. Exploring a system does not mean I have deep experience with each one.</p>
+              <span class="focus-link">SYSTEMS / EXPLORATION</span>
+            </article>
+
+            <article class="glass-card focus-card focus-yellow">
+              <span class="focus-number">03</span>
+              <h3>Ideas, prototyped with AI assistance.</h3>
+              <p>Many personal software concepts have used AI-assisted or vibe-coded implementation. The concepts are mine; I am still learning to understand, maintain and extend the generated code independently.</p>
+              <span class="focus-link">PROTOTYPING / LEARNING</span>
+            </article>
+
+            <article class="glass-card focus-card focus-white">
+              <span class="focus-number">04</span>
+              <h3>Open and repairable hardware.</h3>
+              <p>My longer-term interest is affordable, developer-friendly and repairable development boards and smartphones, supported by useful documentation and open software.</p>
+              <span class="focus-link">ARM · RISC-V · x86_64</span>
+            </article>
+          </div>
         </section>
       </section>
 
-      <footer class="bottom-bar" id="links"><div class="micro-copy"><span class="signal"></span><span>building in public</span></div><div class="focus-pills"><span>systems</span><span>privacy</span><span>open hardware</span></div><div class="footer-links"><a href="https://github.com/Pratyush-Chanda" target="_blank" rel="noreferrer">GitHub ↗</a><a href="#links" aria-label="LinkedIn link to be added later">LinkedIn / later</a></div></footer>
+      <footer class="bottom-bar" id="links">
+        <div class="micro-copy"><span class="signal"></span><span>building in public</span></div>
+        <div class="focus-pills"><span>systems</span><span>privacy</span><span>open hardware</span></div>
+        <div class="footer-links">
+          <a href="https://github.com/Pratyush-Chanda" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <span class="linkedin-placeholder">LinkedIn / later</span>
+        </div>
+      </footer>
     </main>
     <script src="/script.js" defer></script>
   </body>

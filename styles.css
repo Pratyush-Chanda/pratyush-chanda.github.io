@@ -745,3 +745,240 @@ button { font: inherit; }
   .focus-card { min-height: 190px; }
   .footer-links { flex-direction: column; gap: 4px; text-align: right; }
 }
+
+
+/* Focus: a broader map of technical interests, not a list of claimed skills. */
+.panel[data-panel-content="focus"] {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.focus-grid {
+  height: auto;
+  min-height: 490px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "focusLinux focusLinux focusLinux focusLinux focusLinux focusLinux focusSystems focusSystems focusSystems focusSystems focusSystems focusSystems"
+    "focusAndroid focusAndroid focusAndroid focusWeb focusWeb focusWeb focusCommunity focusCommunity focusCommunity focusHardware focusHardware focusHardware";
+  gap: 12px;
+}
+.focus-linux { grid-area: focusLinux; background: linear-gradient(145deg, #2b6f9e, #192a38 85%); }
+.focus-systems { grid-area: focusSystems; background: linear-gradient(145deg, #3a4050, #1b1d25 85%); }
+.focus-android { grid-area: focusAndroid; background: linear-gradient(145deg, #6a527c, #282130 88%); }
+.focus-web { grid-area: focusWeb; background: linear-gradient(145deg, #38776d, #1b2927 88%); }
+.focus-community { grid-area: focusCommunity; background: linear-gradient(145deg, #6b5c36, #2b261c 88%); }
+.focus-hardware { grid-area: focusHardware; background: linear-gradient(145deg, #455f7c, #1b222c 88%); }
+.focus-card h3 { font-size: clamp(1.25rem, 1.9vw, 1.8rem); }
+.focus-card p { font-size: 10px; line-height: 1.48; }
+
+/* Projects: six deliberately varied cards with repository links and honest status labels. */
+.panel[data-panel-content="projects"] { display: grid; }
+.projects-page {
+  display: grid;
+  min-height: 620px;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 15px;
+}
+.projects-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 28px;
+}
+.projects-heading h2 {
+  max-width: 700px;
+  margin: 0;
+  color: var(--ink);
+  font: 400 clamp(2.7rem, 4.6vw, 4.8rem)/.91 var(--display);
+  letter-spacing: -.045em;
+}
+.projects-heading .panel-note { max-width: 245px; }
+.projects-grid {
+  display: grid;
+  min-height: 520px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: minmax(175px, 1.08fr) minmax(175px, 1fr) minmax(165px, .92fr);
+  grid-template-areas:
+    "ada ada ada ada ada ada pipeline pipeline pipeline pipeline pipeline pipeline"
+    "ada ada ada ada ada ada ros ros ros ros ros ros"
+    "recovery recovery recovery recovery irc irc irc irc storage storage storage storage";
+  gap: 12px;
+}
+.project-card {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  padding: clamp(16px, 2vw, 25px);
+  border-radius: 24px;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.025) 58%),
+    rgba(255,255,255,.025);
+  box-shadow: 0 16px 36px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.22);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+.project-card::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+  opacity: .7;
+  background: radial-gradient(ellipse at 0% 0%, rgba(255,255,255,.16), transparent 48%);
+}
+.project-ada { grid-area: ada; background-color: rgba(62,111,145,.16); }
+.project-pipeline { grid-area: pipeline; background-color: rgba(56,117,107,.14); }
+.project-ros { grid-area: ros; background-color: rgba(112,84,138,.15); }
+.project-recovery { grid-area: recovery; background-color: rgba(66,106,151,.14); }
+.project-irc { grid-area: irc; background-color: rgba(139,111,58,.13); }
+.project-storage { grid-area: storage; background-color: rgba(69,133,119,.13); }
+.project-topline {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  color: rgba(244,245,242,.58);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: .1em;
+}
+.project-state { color: rgba(210,202,239,.86); }
+.project-card h3 {
+  position: relative;
+  z-index: 1;
+  margin: 15px 0 8px;
+  color: var(--ink);
+  font: 400 clamp(1.65rem, 2.7vw, 2.7rem)/.95 var(--display);
+  letter-spacing: -.025em;
+}
+.project-ada h3 { font-size: clamp(2.7rem, 4.5vw, 4.8rem); }
+.project-card p {
+  position: relative;
+  z-index: 1;
+  max-width: 62ch;
+  margin: 0 0 14px;
+  color: rgba(244,245,242,.72);
+  font-size: 10px;
+  line-height: 1.5;
+}
+.project-open {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  margin-top: auto;
+  color: #d8cafa;
+  font-size: 9px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.project-open:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.project-links {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: auto;
+}
+.project-links .project-open { margin-top: 0; }
+
+/* Tablet layout */
+@media (max-width: 900px) {
+  .deck { min-height: 680px; }
+  .focus-grid {
+    min-height: 555px;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "focusLinux focusLinux focusLinux focusLinux focusLinux focusLinux focusSystems focusSystems focusSystems focusSystems focusSystems focusSystems"
+      "focusAndroid focusAndroid focusAndroid focusAndroid focusAndroid focusAndroid focusWeb focusWeb focusWeb focusWeb focusWeb focusWeb"
+      "focusCommunity focusCommunity focusCommunity focusCommunity focusCommunity focusCommunity focusHardware focusHardware focusHardware focusHardware focusHardware focusHardware";
+  }
+  .projects-page { min-height: 690px; }
+  .projects-grid {
+    min-height: 585px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(140px, 1fr));
+    grid-template-areas:
+      "ada ada"
+      "pipeline ros"
+      "recovery irc"
+      "storage storage";
+  }
+}
+
+/* Phones: each page becomes content-driven and scrollable without card collisions. */
+@media (max-width: 650px) {
+  .deck { min-height: 0; }
+  .panel[data-panel-content="focus"] { grid-template-rows: auto auto; }
+  .focus-grid {
+    min-height: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-template-areas:
+      "focusLinux focusSystems"
+      "focusAndroid focusWeb"
+      "focusCommunity focusHardware";
+    gap: 9px;
+  }
+  .focus-card { min-height: 205px; padding: 14px; }
+  .focus-card h3 { font-size: 20px; }
+  .focus-card p { font-size: 9px; }
+
+  .projects-page {
+    min-height: 0;
+    grid-template-rows: auto auto;
+    gap: 16px;
+  }
+  .projects-heading { display: block; }
+  .projects-heading h2 { font-size: clamp(2.8rem, 11vw, 3.8rem); }
+  .projects-heading .panel-note { max-width: 340px; margin-top: 12px; }
+  .projects-grid {
+    min-height: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-template-areas:
+      "ada ada"
+      "pipeline pipeline"
+      "ros ros"
+      "recovery recovery"
+      "irc irc"
+      "storage storage";
+    gap: 10px;
+  }
+  .project-card { min-height: 190px; padding: 18px; border-radius: 19px; }
+  .project-ada { min-height: 235px; }
+  .project-card h3 { font-size: 2rem; }
+  .project-ada h3 { font-size: 3rem; }
+  .project-card p { font-size: 10px; }
+  .project-topline { font-size: 7px; }
+  .bottom-bar { margin-top: 18px; }
+}
+@media (max-width: 420px) {
+  .focus-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "focusLinux"
+      "focusSystems"
+      "focusAndroid"
+      "focusWeb"
+      "focusCommunity"
+      "focusHardware";
+  }
+  .focus-card { min-height: 175px; }
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "ada"
+      "pipeline"
+      "ros"
+      "recovery"
+      "irc"
+      "storage";
+  }
+}

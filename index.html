@@ -20,6 +20,7 @@
           <button class="tab is-active" id="tab-home" role="tab" aria-selected="true" aria-controls="panel-home" data-panel="home" tabindex="0">home</button>
           <button class="tab" id="tab-about" role="tab" aria-selected="false" aria-controls="panel-about" data-panel="about" tabindex="-1">about</button>
           <button class="tab" id="tab-focus" role="tab" aria-selected="false" aria-controls="panel-focus" data-panel="focus" tabindex="-1">focus</button>
+          <button class="tab" id="tab-projects" role="tab" aria-selected="false" aria-controls="panel-projects" data-panel="projects" tabindex="-1">projects</button>
         </nav>
       </header>
 
@@ -96,39 +97,112 @@
           <div class="focus-heading">
             <div>
               <p class="eyebrow">FOCUS / WHAT I KEEP RETURNING TO</p>
-              <h2>A small index of the things worth opening up.</h2>
+              <h2>Systems, software and the layers beneath them.</h2>
             </div>
-            <p class="panel-note">Interests and hands-on experiments, not a claim of mastery.</p>
+            <p class="panel-note">Interests shaped by experiments, daily use and things I want to understand better.</p>
           </div>
 
           <div class="focus-grid">
-            <article class="glass-card focus-card focus-blue">
+            <article class="glass-card focus-card focus-linux">
               <span class="focus-number">01</span>
               <h3>Linux, configured and explored.</h3>
-              <p>Window managers, login managers, GRUB, startup scripts, Bash utilities, services, networking and permissions. I have also experimented with package building and compiling from source.</p>
+              <p>Window managers, login managers, GRUB, Bash utilities, services, networking, permissions, package building and compiling from source.</p>
               <span class="focus-link">LINUX / CONFIGURATION</span>
             </article>
 
-            <article class="glass-card focus-card focus-photo">
+            <article class="glass-card focus-card focus-systems">
               <span class="focus-number">02</span>
               <h3>Operating systems beyond the usual choices.</h3>
-              <p>Exploration has included Fedora, Ubuntu, Linux Mint, ReactOS, Haiku, OS/2, KolibriOS, Android-x86, Bliss OS and other systems. Exploring a system does not mean I have deep experience with each one.</p>
+              <p>From Void, Artix and Nobara to exploring Fedora, Ubuntu, Mint, ReactOS, Haiku, OS/2, KolibriOS, Android-x86 and Bliss OS.</p>
               <span class="focus-link">SYSTEMS / EXPLORATION</span>
             </article>
 
-            <article class="glass-card focus-card focus-yellow">
+            <article class="glass-card focus-card focus-android">
               <span class="focus-number">03</span>
-              <h3>Ideas, prototyped with AI assistance.</h3>
-              <p>Many personal software concepts have used AI-assisted or vibe-coded implementation. The concepts are mine; I am still learning to understand, maintain and extend the generated code independently.</p>
-              <span class="focus-link">PROTOTYPING / LEARNING</span>
+              <h3>Android internals and mobile Linux.</h3>
+              <p>Boot behaviour, firmware and splash assets, custom-ROM experimentation, recovery environments and the broader idea of Linux on phones.</p>
+              <span class="focus-link">ANDROID / FIRMWARE</span>
             </article>
 
-            <article class="glass-card focus-card focus-white">
+            <article class="glass-card focus-card focus-web">
               <span class="focus-number">04</span>
-              <h3>Open and repairable hardware.</h3>
-              <p>My longer-term interest is affordable, developer-friendly and repairable development boards and smartphones, supported by useful documentation and open software.</p>
+              <h3>Web apps and AI-assisted prototypes.</h3>
+              <p>Document viewers, video discovery frontends and storage experiments. I use AI as a coding aid while working to understand the code underneath.</p>
+              <span class="focus-link">SOFTWARE / PROTOTYPING</span>
+            </article>
+
+            <article class="glass-card focus-card focus-community">
+              <span class="focus-number">05</span>
+              <h3>Self-hosted services and community communications.</h3>
+              <p>IRC server setup, web-based access, federated messaging concepts and resilient, community-run infrastructure.</p>
+              <span class="focus-link">NETWORKS / OPEN SERVICES</span>
+            </article>
+
+            <article class="glass-card focus-card focus-hardware">
+              <span class="focus-number">06</span>
+              <h3>Affordable, open and repairable hardware.</h3>
+              <p>Developer-friendly boards and smartphones, good documentation, repairability and support for alternative operating systems.</p>
               <span class="focus-link">ARM · RISC-V · x86_64</span>
             </article>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" data-panel-content="projects" hidden>
+          <div class="projects-page">
+            <div class="projects-heading">
+              <div>
+                <p class="eyebrow">PROJECTS / PUBLIC REPOSITORIES</p>
+                <h2>A collection of things I've built, explored or documented.</h2>
+              </div>
+              <p class="panel-note">A mix of personal applications, experiments, workflow adaptations and documentation. Not every project is a finished release.</p>
+            </div>
+
+            <div class="projects-grid">
+              <article class="glass-card project-card project-ada">
+                <div class="project-topline"><span>01 / WEB APPLICATION</span><span class="project-state">PERSONAL PROJECT</span></div>
+                <h3>Ada</h3>
+                <p>A self-hosted document browser and knowledge workspace backed by GitHub. It supports Markdown, maths, diagrams, PDFs, Office documents, code previews, themes and a reviewable upload flow.</p>
+                <a class="project-open" href="https://github.com/Pratyush-Chanda/Ada" target="_blank" rel="noreferrer">Explore repository <span>↗</span></a>
+              </article>
+
+              <article class="glass-card project-card project-pipeline">
+                <div class="project-topline"><span>02 / VIDEO FRONTEND</span><span class="project-state">PROTOTYPE</span></div>
+                <h3>Pipeline</h3>
+                <p>An Invidious-powered video discovery frontend with search, watch pages, channels, playlists and related videos. History, saved items and subscriptions are local to the browser; full API features require a separate backend.</p>
+                <a class="project-open" href="https://github.com/Pratyush-Chanda/pipeline" target="_blank" rel="noreferrer">Explore repository <span>↗</span></a>
+              </article>
+
+              <article class="glass-card project-card project-ros">
+                <div class="project-topline"><span>03 / BROWSER OS CONCEPT</span><span class="project-state">EXPERIMENTAL</span></div>
+                <h3>rOS Web Arcade</h3>
+                <p>A browser-based OS concept with a desktop shell, draggable and resizable windows, themes, shell and filesystem modules, and an rDiskette disk-image workflow. It is an experiment, not a complete general-purpose OS.</p>
+                <a class="project-open" href="https://github.com/Pratyush-Chanda/rOS-webarcade" target="_blank" rel="noreferrer">Explore repository <span>↗</span></a>
+              </article>
+
+              <article class="glass-card project-card project-recovery">
+                <div class="project-topline"><span>04 / ANDROID TOOLING</span><span class="project-state">WORKFLOW ADAPTATION</span></div>
+                <h3>Recovery Builder</h3>
+                <p>A fork-derived GitHub Actions workflow set for building TWRP, PBRP, OFRP and SHRP images from a manifest and device tree, with configurable build targets and optional dependency checks.</p>
+                <a class="project-open" href="https://github.com/Pratyush-Chanda/TWRP_OFOX_PBRP_SHRP_Recovery_Builder" target="_blank" rel="noreferrer">Explore repository <span>↗</span></a>
+              </article>
+
+              <article class="glass-card project-card project-irc">
+                <div class="project-topline"><span>05 / COMMUNITY INFRASTRUCTURE</span><span class="project-state">DOCUMENTATION</span></div>
+                <h3>CJP IRC setup</h3>
+                <p>A guide to running an Ergo IRC server on Android Termux and common Linux distributions, including trusted TLS configuration and tunnel-based access. It sits alongside a broader collaborative communications project.</p>
+                <div class="project-links">
+                  <a class="project-open" href="https://github.com/Pratyush-Chanda/CJP-IRC-Implemention" target="_blank" rel="noreferrer">Setup guide <span>↗</span></a>
+                  <a class="project-open" href="https://github.com/Pratyush-Chanda/IRC-Project" target="_blank" rel="noreferrer">Collaboration notes <span>↗</span></a>
+                </div>
+              </article>
+
+              <article class="glass-card project-card project-storage">
+                <div class="project-topline"><span>06 / STORAGE EXPERIMENT</span><span class="project-state">EARLY PROTOTYPE</span></div>
+                <h3>v0stor</h3>
+                <p>A small Vercel Blob-backed storage experiment with file and folder management, uploads, downloads and previews for supported media and text formats.</p>
+                <a class="project-open" href="https://github.com/Pratyush-Chanda/v0stor-test" target="_blank" rel="noreferrer">Explore repository <span>↗</span></a>
+              </article>
+            </div>
           </div>
         </section>
       </section>

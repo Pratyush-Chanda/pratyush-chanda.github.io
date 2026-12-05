@@ -1,10 +1,6 @@
 {
-  "name": "pratyush-chanda.github.io",
-  "version": "1.0.0",
+  "name": "pratyush-chanda-minimal-home",
   "private": true,
   "type": "module",
-  "scripts": {
-    "start": "node server.mjs",
-    "build": "node scripts/build.mjs"
-  }
+  "scripts": { "start": "node server.mjs", "build": "node scripts/build.mjs" }
 }

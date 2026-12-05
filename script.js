@@ -35,37 +35,3 @@ tabs.forEach((tab, index) => {
 });
 
 document.querySelectorAll('[data-go]').forEach((button) => button.addEventListener('click', () => setPanel(button.dataset.go)));
-
-const systemTheme = window.matchMedia?.('(prefers-color-scheme: dark)');
-const storedTheme = localStorage.getItem('pratyush-theme-mode');
-let themeMode = storedTheme === 'dark' || storedTheme === 'light' ? storedTheme : 'system';
-
-function systemThemeName() {
-  return systemTheme?.matches ? 'dark' : 'light';
-}
-
-function applyTheme() {
-  const theme = themeMode === 'system' ? systemThemeName() : themeMode;
-  root.dataset.theme = theme;
-  root.dataset.themeMode = themeMode;
-  syncThemeLabel();
-}
-
-function syncThemeLabel() {
-  const dark = root.dataset.theme === 'dark';
-  const followsSystem = themeMode === 'system';
-  themeToggle?.setAttribute('aria-label', followsSystem ? 'Using system light/dark mode' : dark ? 'Switch to light mode' : 'Switch to dark mode');
-  if (themeToggle) themeToggle.querySelector('.theme-icon').textContent = followsSystem ? '◐' : dark ? '☼' : '◑';
-}
-
-themeToggle?.addEventListener('click', () => {
-  themeMode = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  localStorage.setItem('pratyush-theme-mode', themeMode);
-  applyTheme();
-});
-
-systemTheme?.addEventListener?.('change', () => {
-  if (themeMode === 'system') applyTheme();
-});
-
-applyTheme();

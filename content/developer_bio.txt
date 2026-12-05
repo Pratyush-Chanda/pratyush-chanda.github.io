@@ -12,7 +12,7 @@ TECHNICAL EXPERIENCE AND INTERESTS
 - Linux configuration: window management, login managers, startup scripts, GRUB, Bash scripts and utilities, services, networking, permissions and desktop customisation.
 - System experimentation: package building, compiling from source and kernel-compilation experiments.
 - Operating-system exploration: Arch Linux, Fedora, Ubuntu, Linux Mint, ReactOS, MS-DOS, OS/2, Haiku, Visopsys, KolibriOS, Android-x86, Bliss OS, older Windows versions and prereleases, among others.
-- Android and mobile Linux experimentation: investigated custom splash-screen implementation and Android boot/firmware behaviour on an ASUS ZenFone Max Pro M2; attempted a postmarketOS port using Halium and experimented with Qualcomm EDL recovery. The effort ended after an eMCP/eMMC hardware failure.
+- Android and mobile Linux experimentation: investigated custom splash-screen implementation, Android boot/firmware behaviour and custom-ROM work on an ASUS ZenFone Max Pro M2; explored Qualcomm EDL recovery and began investigating a Halium-based Ubuntu Touch build. The Ubuntu Touch effort was paused because the build workspace required more storage; it was not a completed port. No eMCP/eMMC hardware failure has been confirmed.
 - Embedded development: explored concepts, but have not yet built a physical embedded project.
 
 PROJECTS

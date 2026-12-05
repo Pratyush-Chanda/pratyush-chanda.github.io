@@ -158,6 +158,7 @@ button { font: inherit; }
   transform: none;
   filter: none;
 }
+.panel[hidden] { display: none !important; }
 .panel.is-exiting {
   opacity: 0;
   pointer-events: none;

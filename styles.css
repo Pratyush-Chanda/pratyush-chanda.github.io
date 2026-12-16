@@ -876,10 +876,10 @@ button { font: inherit; }
 }
 
 
-/* Projects — one coherent, glass-based visual system and explicit grid placement. */
+/* Projects — restore the original asymmetric bento composition. */
 .projects-page {
   display: grid;
-  min-height: 0;
+  min-height: 700px;
   grid-template-rows: auto minmax(0, 1fr);
   gap: 18px;
 }
@@ -903,13 +903,13 @@ button { font: inherit; }
 .projects-grid {
   display: grid;
   min-width: 0;
-  min-height: 650px;
+  min-height: 560px;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: repeat(3, minmax(205px, 1fr));
+  grid-template-rows: minmax(185px, 1.08fr) minmax(185px, 1fr) minmax(165px, .92fr);
   grid-template-areas:
-    "notebooks notebooks notebooks notebooks notebooks notebooks notebooks sand sand sand sand sand"
-    "ros ros ros ros ros ada ada ada ada ada ada ada"
-    "recovery recovery recovery recovery recovery recovery zenfone zenfone zenfone zenfone zenfone zenfone";
+    "notebooks notebooks notebooks notebooks notebooks notebooks sand sand sand sand sand sand"
+    "notebooks notebooks notebooks notebooks notebooks notebooks ros ros ros ros ros ros"
+    "recovery recovery recovery recovery ada ada ada ada zenfone zenfone zenfone zenfone";
   gap: 13px;
 }
 .project-card {
@@ -926,11 +926,11 @@ button { font: inherit; }
   border: 1px solid rgba(218,231,250,.2);
   border-radius: 25px;
   background:
-    radial-gradient(ellipse at 100% 0%, var(--project-glow), transparent 52%),
-    linear-gradient(135deg, rgba(255,255,255,.105), rgba(255,255,255,.025) 55%, rgba(255,255,255,.045)),
-    rgba(20,24,33,.55);
+    radial-gradient(ellipse at 100% 0%, var(--project-glow), transparent 58%),
+    linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.025) 58%, rgba(255,255,255,.045)),
+    rgba(20,24,33,.58);
   box-shadow:
-    0 17px 38px rgba(0,0,0,.19),
+    0 17px 38px rgba(0,0,0,.2),
     inset 0 1px 0 rgba(255,255,255,.2),
     inset 0 -1px 0 rgba(255,255,255,.045);
   backdrop-filter: blur(22px) saturate(150%);
@@ -939,35 +939,35 @@ button { font: inherit; }
 }
 .project-card::before {
   position: absolute;
-  top: 0;
-  right: 16%;
-  left: 16%;
-  height: 1px;
-  content: "";
-  pointer-events: none;
-  background: linear-gradient(90deg, transparent, var(--project-accent), transparent);
-  opacity: .75;
-}
-.project-card::after {
-  position: absolute;
   inset: 0;
   border-radius: inherit;
   content: "";
   pointer-events: none;
-  background: linear-gradient(118deg, rgba(255,255,255,.105), transparent 28%, transparent 72%, rgba(255,255,255,.035));
-  opacity: .7;
+  background: linear-gradient(118deg, rgba(255,255,255,.12), transparent 32%, transparent 72%, rgba(255,255,255,.035));
+  opacity: .72;
+}
+.project-card::after {
+  position: absolute;
+  top: 0;
+  right: 15%;
+  left: 15%;
+  height: 1px;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--project-accent), transparent);
+  opacity: .78;
 }
 .project-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(218,231,250,.34);
-  box-shadow: 0 22px 44px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.28);
+  border-color: rgba(218,231,250,.36);
+  box-shadow: 0 22px 44px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.28);
 }
-.project-notebooks { grid-area: notebooks; --project-accent: #91b9ed; --project-glow: rgba(66,130,210,.2); }
-.project-sand { grid-area: sand; --project-accent: #b3a0e8; --project-glow: rgba(112,84,184,.19); }
-.project-ros { grid-area: ros; --project-accent: #91c8c2; --project-glow: rgba(62,145,135,.17); }
-.project-ada { grid-area: ada; --project-accent: #a6b8e7; --project-glow: rgba(94,119,190,.17); }
-.project-recovery { grid-area: recovery; --project-accent: #b6a6da; --project-glow: rgba(124,93,164,.17); }
-.project-zenfone { grid-area: zenfone; --project-accent: #9bb9cb; --project-glow: rgba(76,131,157,.16); }
+.project-notebooks { grid-area: notebooks; --project-accent: #91b9ed; --project-glow: rgba(66,130,210,.22); }
+.project-sand { grid-area: sand; --project-accent: #b3a0e8; --project-glow: rgba(112,84,184,.21); }
+.project-ros { grid-area: ros; --project-accent: #91c8c2; --project-glow: rgba(62,145,135,.2); }
+.project-recovery { grid-area: recovery; --project-accent: #b6a6da; --project-glow: rgba(124,93,164,.2); }
+.project-ada { grid-area: ada; --project-accent: #a6b8e7; --project-glow: rgba(94,119,190,.2); }
+.project-zenfone { grid-area: zenfone; --project-accent: #9bb9cb; --project-glow: rgba(76,131,157,.19); }
 
 .project-topline {
   position: relative;
@@ -976,7 +976,7 @@ button { font: inherit; }
   align-items: flex-start;
   justify-content: space-between;
   gap: 9px;
-  color: rgba(224,232,245,.56);
+  color: rgba(224,232,245,.58);
   font-size: 8px;
   font-weight: 600;
   line-height: 1.35;
@@ -988,9 +988,9 @@ button { font: inherit; }
   flex: 0 0 auto;
   max-width: 48%;
   padding: 5px 8px;
-  border: 1px solid rgba(220,231,248,.13);
+  border: 1px solid rgba(220,231,248,.15);
   border-radius: 99px;
-  background: rgba(255,255,255,.045);
+  background: rgba(255,255,255,.05);
   color: var(--project-accent);
   font-size: 7px;
   line-height: 1.2;
@@ -1003,16 +1003,19 @@ button { font: inherit; }
   z-index: 1;
   margin: 17px 0 9px;
   color: #f2f5fb;
-  font: 400 clamp(1.6rem, 2.35vw, 2.55rem)/.97 var(--display);
+  font: 400 clamp(1.55rem, 2.3vw, 2.5rem)/.97 var(--display);
   letter-spacing: -.03em;
   overflow-wrap: anywhere;
+}
+.project-notebooks h3 {
+  font-size: clamp(2.45rem, 4.1vw, 4.2rem);
 }
 .project-card p {
   position: relative;
   z-index: 1;
   max-width: 62ch;
   margin: 0 0 15px;
-  color: rgba(222,230,243,.72);
+  color: rgba(222,230,243,.75);
   font-size: 10px;
   line-height: 1.55;
 }
@@ -1039,31 +1042,32 @@ button { font: inherit; }
   text-underline-offset: 4px;
 }
 .project-note {
-  color: rgba(219,230,245,.49);
+  color: rgba(219,230,245,.52);
   font-size: 7px;
   letter-spacing: .12em;
 }
 
-/* Tablet: two clear columns and equal-height rows. */
-@media (max-width: 900px) {
-  .deck:has(#panel-projects.is-active) { min-height: 900px; }
-  .projects-page { min-height: 850px; }
+/* Tablet keeps the bento hierarchy: one wide lead card, paired supporting cards, one wide final card. */
+@media (max-width: 900px) and (min-width: 651px) {
+  .deck:has(#panel-projects.is-active) { min-height: 950px; }
+  .projects-page { min-height: 900px; }
   .projects-heading { align-items: flex-start; }
   .projects-grid {
-    min-height: 675px;
+    min-height: 745px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(3, minmax(205px, 1fr));
+    grid-template-rows: minmax(205px, 1.12fr) repeat(2, minmax(185px, 1fr)) minmax(175px, .9fr);
     grid-template-areas:
-      "notebooks sand"
-      "ros ada"
-      "recovery zenfone";
+      "notebooks notebooks"
+      "sand ros"
+      "recovery ada"
+      "zenfone zenfone";
     gap: 11px;
   }
   .project-card { padding: 19px; }
-  .project-card h3 { font-size: 2rem; }
+  .project-notebooks h3 { font-size: 2.8rem; }
 }
 
-/* Phone: single-column cards with full-width readable copy. */
+/* Phones: retain the same project order, but let each card use the full reading width. */
 @media (max-width: 650px) {
   .deck:has(#panel-projects.is-active) { min-height: 0; }
   .projects-page {
@@ -1082,13 +1086,15 @@ button { font: inherit; }
       "notebooks"
       "sand"
       "ros"
-      "ada"
       "recovery"
+      "ada"
       "zenfone";
     gap: 10px;
   }
   .project-card { min-height: 190px; padding: 19px; border-radius: 19px; }
   .project-card h3 { margin-top: 14px; font-size: 2rem; }
+  .project-notebooks { min-height: 220px; }
+  .project-notebooks h3 { font-size: clamp(2.1rem, 9vw, 3rem); }
   .project-card p { font-size: 10px; }
 }
 @media (max-width: 420px) {
@@ -1096,19 +1102,4 @@ button { font: inherit; }
   .project-card h3 { font-size: 1.8rem; }
   .project-topline { flex-wrap: wrap; }
   .project-state { max-width: none; }
-}
-
-
-/* Keep the three-row Projects composition clear of the footer on short viewports. */
-@media (min-width: 901px) {
-  .deck:has(#panel-projects.is-active) { min-height: 800px; }
-  .projects-page { min-height: 770px; }
-}
-@media (max-width: 900px) and (min-width: 651px) {
-  .deck:has(#panel-projects.is-active) { min-height: 900px; }
-  .projects-page { min-height: 850px; }
-}
-@media (max-width: 650px) {
-  .deck:has(#panel-projects.is-active) { min-height: 0; }
-  .projects-page { min-height: 0; }
 }

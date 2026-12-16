@@ -1072,3 +1072,47 @@ button { font: inherit; }
   .project-notebooks h3, .project-sand h3 { font-size: 2.15rem; }
   .project-zenfone h3 { font-size: 1.8rem; }
 }
+
+
+/* Final Projects grid sizing: two desktop rows, three tablet rows, one phone column. */
+.projects-page { min-height: 650px; }
+.projects-grid {
+  min-height: 480px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: minmax(245px, 1.1fr) minmax(220px, 1fr);
+  grid-template-areas:
+    "notebooks notebooks notebooks notebooks notebooks notebooks sand sand sand sand sand sand"
+    "ros ros ros recovery recovery recovery ada ada ada zenfone zenfone zenfone";
+}
+@media (min-width: 901px) {
+  .deck:has(#panel-projects.is-active) { min-height: 710px; }
+}
+@media (max-width: 900px) {
+  .deck:has(#panel-projects.is-active) { min-height: 900px; }
+  .projects-page { min-height: 850px; }
+  .projects-grid {
+    min-height: 660px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(205px, auto));
+    grid-template-areas:
+      "notebooks sand"
+      "ros recovery"
+      "ada zenfone";
+  }
+}
+@media (max-width: 650px) {
+  .deck:has(#panel-projects.is-active) { min-height: 0; }
+  .projects-page { min-height: 0; }
+  .projects-grid {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "notebooks"
+      "sand"
+      "ros"
+      "recovery"
+      "ada"
+      "zenfone";
+  }
+}

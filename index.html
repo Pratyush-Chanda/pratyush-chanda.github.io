@@ -147,63 +147,61 @@
           </div>
         </section>
 
-        <section class="panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" data-panel-content="projects" hidden>
+                <section class="panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" data-panel-content="projects" hidden>
           <div class="projects-page">
             <div class="projects-heading">
               <div>
-                <p class="eyebrow">PROJECTS / PUBLIC REPOSITORIES</p>
-                <h2>A collection of things I've built, explored or documented.</h2>
+                <p class="eyebrow">PROJECTS / SELECTED WORK</p>
+                <h2>Things I've built, explored and helped develop.</h2>
               </div>
-              <p class="panel-note">A mix of personal applications, experiments, workflow adaptations and documentation. Not every project is a finished release.</p>
+              <p class="panel-note">A mix of personal projects, collaborative development, workflow adaptations and independent technical research. Each card reflects its actual scope.</p>
             </div>
 
             <div class="projects-grid">
-              <article class="glass-card project-card project-ada">
-                <div class="project-topline"><span>01 / WEB APPLICATION</span><span class="project-state">PERSONAL PROJECT</span></div>
-                <h3>Ada</h3>
-                <p>A self-hosted document browser and knowledge workspace backed by GitHub. It supports Markdown, maths, diagrams, PDFs, Office documents, code previews, themes and a reviewable upload flow.</p>
-                <a class="project-open" href="https://github.com/Pratyush-Chanda/Ada" target="_blank" rel="noreferrer">Explore repository <span>↗</span></a>
+              <article class="glass-card project-card project-notebooks">
+                <div class="project-topline"><span>01 / COLLABORATIVE APPLICATION</span><span class="project-state">CONTRIBUTOR</span></div>
+                <h3>NoteBooks Framework</h3>
+                <p>A collaborative Next.js and Supabase study-library application. Its current architecture includes account authentication, a shared repository catalogue, synchronised content indexes, a Markdown/KaTeX reader, public content APIs and a CLI. This is collaborative work within fsr-admincore, not a solo project.</p>
+                <a class="project-open" href="https://github.com/fsr-admincore/NoteBooks-Framework" target="_blank" rel="noreferrer">Explore framework <span>↗</span></a>
               </article>
 
-              <article class="glass-card project-card project-pipeline">
-                <div class="project-topline"><span>02 / VIDEO FRONTEND</span><span class="project-state">PROTOTYPE</span></div>
-                <h3>Pipeline</h3>
-                <p>An Invidious-powered video discovery frontend with search, watch pages, channels, playlists and related videos. History, saved items and subscriptions are local to the browser; full API features require a separate backend.</p>
-                <a class="project-open" href="https://github.com/Pratyush-Chanda/pipeline" target="_blank" rel="noreferrer">Explore repository <span>↗</span></a>
+              <article class="glass-card project-card project-sand">
+                <div class="project-topline"><span>02 / OPERATING SYSTEM</span><span class="project-state">EXPERIMENTAL HOBBY OS</span></div>
+                <h3>SAND — Sand Ain't No Distro</h3>
+                <p>An independent x86-64 microkernel OS. The current build boots in QEMU under BIOS and UEFI, runs separate userspace tasks and native servers, and includes a serial shell plus a limited Linux syscall-compatibility layer. It is not yet a general-purpose desktop OS.</p>
+                <a class="project-open" href="https://github.com/Pratyush-Chanda/sand" target="_blank" rel="noreferrer">Explore SAND <span>↗</span></a>
               </article>
 
               <article class="glass-card project-card project-ros">
-                <div class="project-topline"><span>03 / BROWSER OS CONCEPT</span><span class="project-state">EXPERIMENTAL</span></div>
-                <h3>rOS Web Arcade</h3>
-                <p>A browser-based OS concept with a desktop shell, draggable and resizable windows, themes, shell and filesystem modules, and an rDiskette disk-image workflow. It is an experiment, not a complete general-purpose OS.</p>
-                <a class="project-open" href="https://github.com/Pratyush-Chanda/rOS-webarcade" target="_blank" rel="noreferrer">Explore repository <span>↗</span></a>
+                <div class="project-topline"><span>03 / SELF-HOSTED COMPUTING CONCEPT</span><span class="project-state">EXPERIMENTAL PROTOTYPE</span></div>
+                <h3>rOS</h3>
+                <p>A self-hosted computing environment in development, beginning with a browser-based desktop prototype. The current work includes window management, modular desktop services and an encrypted rDiskette workflow. A host daemon, real host-filesystem broker and container runtime remain future work.</p>
+                <a class="project-open" href="https://github.com/Pratyush-Chanda/rOS" target="_blank" rel="noreferrer">Explore rOS <span>↗</span></a>
               </article>
 
               <article class="glass-card project-card project-recovery">
-                <div class="project-topline"><span>04 / ANDROID TOOLING</span><span class="project-state">WORKFLOW ADAPTATION</span></div>
+                <div class="project-topline"><span>04 / ANDROID TOOLING</span><span class="project-state">FORK-DERIVED WORKFLOW</span></div>
                 <h3>Recovery Builder</h3>
-                <p>A fork-derived GitHub Actions workflow set for building TWRP, PBRP, OFRP and SHRP images from a manifest and device tree, with configurable build targets and optional dependency checks.</p>
+                <p>A fork-derived set of GitHub Actions workflows for building TWRP, PBRP, OrangeFox and SkyHawk recovery images from a selected manifest and device tree, with configurable build targets and optional dependency checks.</p>
                 <a class="project-open" href="https://github.com/Pratyush-Chanda/TWRP_OFOX_PBRP_SHRP_Recovery_Builder" target="_blank" rel="noreferrer">Explore repository <span>↗</span></a>
               </article>
 
-              <article class="glass-card project-card project-irc">
-                <div class="project-topline"><span>05 / COMMUNITY INFRASTRUCTURE</span><span class="project-state">DOCUMENTATION</span></div>
-                <h3>CJP IRC setup</h3>
-                <p>A guide to running an Ergo IRC server on Android Termux and common Linux distributions, including trusted TLS configuration and tunnel-based access. It sits alongside a broader collaborative communications project.</p>
-                <div class="project-links">
-                  <a class="project-open" href="https://github.com/Pratyush-Chanda/CJP-IRC-Implemention" target="_blank" rel="noreferrer">Setup guide <span>↗</span></a>
-                  <a class="project-open" href="https://github.com/Pratyush-Chanda/IRC-Project" target="_blank" rel="noreferrer">Collaboration notes <span>↗</span></a>
-                </div>
+              <article class="glass-card project-card project-ada">
+                <div class="project-topline"><span>05 / DOCUMENT BROWSER</span><span class="project-state">FOUNDATION RELEASE</span></div>
+                <h3>Ada</h3>
+                <p>A self-hosted GitHub-backed document browser and knowledge workspace, with multi-format previews, rich Markdown rendering, mathematics, diagrams, themes, authentication and a moderated upload workflow. Ada is the earlier release that preceded the NoteBooks Framework work.</p>
+                <a class="project-open" href="https://github.com/Pratyush-Chanda/Ada" target="_blank" rel="noreferrer">Explore Ada <span>↗</span></a>
               </article>
 
-              <article class="glass-card project-card project-storage">
-                <div class="project-topline"><span>06 / STORAGE EXPERIMENT</span><span class="project-state">EARLY PROTOTYPE</span></div>
-                <h3>v0stor</h3>
-                <p>A small Vercel Blob-backed storage experiment with file and folder management, uploads, downloads and previews for supported media and text formats.</p>
-                <a class="project-open" href="https://github.com/Pratyush-Chanda/v0stor-test" target="_blank" rel="noreferrer">Explore repository <span>↗</span></a>
+              <article class="glass-card project-card project-zenfone">
+                <div class="project-topline"><span>06 / ANDROID FIRMWARE RESEARCH</span><span class="project-state">PERSONAL DEVICE WORK</span></div>
+                <h3>Zenfone Max Pro M2 — boot & firmware exploration</h3>
+                <p>Independent device research involving the splash partition, XBL/ABL image analysis, embedded display assets and boot-screen extraction, alongside custom-ROM and recovery experimentation. This is personal technical work; it does not currently have a dedicated public project repository.</p>
+                <span class="project-note">ASUS ZENFONE MAX PRO M2 · TECHNICAL RESEARCH</span>
               </article>
             </div>
           </div>
+        </section>
         </section>
       </section>
 

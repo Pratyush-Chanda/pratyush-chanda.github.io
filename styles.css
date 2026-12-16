@@ -1097,3 +1097,18 @@ button { font: inherit; }
   .project-topline { flex-wrap: wrap; }
   .project-state { max-width: none; }
 }
+
+
+/* Keep the three-row Projects composition clear of the footer on short viewports. */
+@media (min-width: 901px) {
+  .deck:has(#panel-projects.is-active) { min-height: 800px; }
+  .projects-page { min-height: 770px; }
+}
+@media (max-width: 900px) and (min-width: 651px) {
+  .deck:has(#panel-projects.is-active) { min-height: 900px; }
+  .projects-page { min-height: 850px; }
+}
+@media (max-width: 650px) {
+  .deck:has(#panel-projects.is-active) { min-height: 0; }
+  .projects-page { min-height: 0; }
+}

@@ -1353,5 +1353,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 ::selection { background: rgba(88,213,232,.28); color: #f3f5fc; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .glass-card:hover { border-color: rgba(145,191,231,.34); }
+  .hero-card:hover,
+  .mini-card:hover,
+  .portrait-card:hover { border-color: rgba(145,191,231,.34); }
 }

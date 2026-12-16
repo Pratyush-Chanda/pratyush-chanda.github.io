@@ -147,57 +147,75 @@
           </div>
         </section>
 
-                <section class="panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" data-panel-content="projects" hidden>
+                        <section class="panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" data-panel-content="projects" hidden>
           <div class="projects-page">
-            <div class="projects-heading">
+            <header class="projects-heading">
               <div>
                 <p class="eyebrow">PROJECTS / SELECTED WORK</p>
                 <h2>Things I've built, explored and helped develop.</h2>
               </div>
-              <p class="panel-note">A mix of personal projects, collaborative development, workflow adaptations and independent technical research. Each card reflects its actual scope.</p>
-            </div>
+              <p class="panel-note">Personal projects, collaborative development and independent technical research — with each project's scope clearly stated.</p>
+            </header>
 
             <div class="projects-grid">
               <article class="glass-card project-card project-notebooks">
-                <div class="project-topline"><span>01 / COLLABORATIVE APPLICATION</span><span class="project-state">CONTRIBUTOR</span></div>
+                <div class="project-topline">
+                  <span class="project-category">01 / STUDY PLATFORM</span>
+                  <span class="project-state">COLLABORATIVE</span>
+                </div>
                 <h3>NoteBooks Framework</h3>
-                <p>A collaborative Next.js and Supabase study-library application. Its current architecture includes account authentication, a shared repository catalogue, synchronised content indexes, a Markdown/KaTeX reader, public content APIs and a CLI. This is collaborative work within fsr-admincore, not a solo project.</p>
+                <p>A Next.js and Supabase study-library application, with account authentication, a shared content catalogue, synchronised indexes, a Markdown/KaTeX reader, public APIs and a CLI. Developed collaboratively within fsr-admincore.</p>
                 <a class="project-open" href="https://github.com/fsr-admincore/NoteBooks-Framework" target="_blank" rel="noreferrer">Explore framework <span>↗</span></a>
               </article>
 
               <article class="glass-card project-card project-sand">
-                <div class="project-topline"><span>02 / OPERATING SYSTEM</span><span class="project-state">EXPERIMENTAL HOBBY OS</span></div>
+                <div class="project-topline">
+                  <span class="project-category">02 / OPERATING SYSTEM</span>
+                  <span class="project-state">EXPERIMENTAL</span>
+                </div>
                 <h3>SAND — Sand Ain't No Distro</h3>
-                <p>An independent x86-64 microkernel OS. The current build boots in QEMU under BIOS and UEFI, runs separate userspace tasks and native servers, and includes a serial shell plus a limited Linux syscall-compatibility layer. It is not yet a general-purpose desktop OS.</p>
+                <p>An independent x86-64 microkernel OS. The current prototype boots in QEMU, runs separate userspace tasks and native servers, and includes a serial shell with a limited Linux syscall-compatibility layer.</p>
                 <a class="project-open" href="https://github.com/Pratyush-Chanda/sand" target="_blank" rel="noreferrer">Explore SAND <span>↗</span></a>
               </article>
 
               <article class="glass-card project-card project-ros">
-                <div class="project-topline"><span>03 / SELF-HOSTED COMPUTING CONCEPT</span><span class="project-state">EXPERIMENTAL PROTOTYPE</span></div>
+                <div class="project-topline">
+                  <span class="project-category">03 / SELF-HOSTED COMPUTING</span>
+                  <span class="project-state">PROTOTYPE</span>
+                </div>
                 <h3>rOS</h3>
-                <p>A self-hosted computing environment in development, beginning with a browser-based desktop prototype. The current work includes window management, modular desktop services and an encrypted rDiskette workflow. A host daemon, real host-filesystem broker and container runtime remain future work.</p>
+                <p>A self-hosted computing environment in development, beginning with a browser-based desktop. Current work centres on the desktop, window management and disk-image workflow; host services and container integration remain planned.</p>
                 <a class="project-open" href="https://github.com/Pratyush-Chanda/rOS" target="_blank" rel="noreferrer">Explore rOS <span>↗</span></a>
               </article>
 
-              <article class="glass-card project-card project-recovery">
-                <div class="project-topline"><span>04 / ANDROID TOOLING</span><span class="project-state">FORK-DERIVED WORKFLOW</span></div>
-                <h3>Recovery Builder</h3>
-                <p>A fork-derived set of GitHub Actions workflows for building TWRP, PBRP, OrangeFox and SkyHawk recovery images from a selected manifest and device tree, with configurable build targets and optional dependency checks.</p>
-                <a class="project-open" href="https://github.com/Pratyush-Chanda/TWRP_OFOX_PBRP_SHRP_Recovery_Builder" target="_blank" rel="noreferrer">Explore repository <span>↗</span></a>
-              </article>
-
               <article class="glass-card project-card project-ada">
-                <div class="project-topline"><span>05 / DOCUMENT BROWSER</span><span class="project-state">FOUNDATION RELEASE</span></div>
+                <div class="project-topline">
+                  <span class="project-category">04 / DOCUMENT BROWSER</span>
+                  <span class="project-state">EARLIER RELEASE</span>
+                </div>
                 <h3>Ada</h3>
-                <p>A self-hosted GitHub-backed document browser and knowledge workspace, with multi-format previews, rich Markdown rendering, mathematics, diagrams, themes, authentication and a moderated upload workflow. Ada is the earlier release that preceded the NoteBooks Framework work.</p>
+                <p>A GitHub-backed document browser and knowledge workspace with multi-format previews, rich Markdown, maths, diagrams, themes, authentication and an upload-review workflow. Ada is the earlier foundation for the NoteBooks line of work.</p>
                 <a class="project-open" href="https://github.com/Pratyush-Chanda/Ada" target="_blank" rel="noreferrer">Explore Ada <span>↗</span></a>
               </article>
 
+              <article class="glass-card project-card project-recovery">
+                <div class="project-topline">
+                  <span class="project-category">05 / ANDROID TOOLING</span>
+                  <span class="project-state">FORK-DERIVED</span>
+                </div>
+                <h3>Recovery Builder</h3>
+                <p>A fork-derived collection of GitHub Actions workflows for building TWRP, PBRP, OrangeFox and SkyHawk recovery images from a selected manifest and device tree.</p>
+                <a class="project-open" href="https://github.com/Pratyush-Chanda/TWRP_OFOX_PBRP_SHRP_Recovery_Builder" target="_blank" rel="noreferrer">Explore repository <span>↗</span></a>
+              </article>
+
               <article class="glass-card project-card project-zenfone">
-                <div class="project-topline"><span>06 / ANDROID FIRMWARE RESEARCH</span><span class="project-state">PERSONAL DEVICE WORK</span></div>
-                <h3>Zenfone Max Pro M2 — boot & firmware exploration</h3>
-                <p>Independent device research involving the splash partition, XBL/ABL image analysis, embedded display assets and boot-screen extraction, alongside custom-ROM and recovery experimentation. This is personal technical work; it does not currently have a dedicated public project repository.</p>
-                <span class="project-note">ASUS ZENFONE MAX PRO M2 · TECHNICAL RESEARCH</span>
+                <div class="project-topline">
+                  <span class="project-category">06 / FIRMWARE RESEARCH</span>
+                  <span class="project-state">PERSONAL RESEARCH</span>
+                </div>
+                <h3>Zenfone Max Pro M2</h3>
+                <p>Independent exploration of Android boot and firmware behaviour, including splash-partition inspection, XBL/ABL image analysis and embedded display-asset extraction. This work has no dedicated public repository.</p>
+                <span class="project-note">BOOT PROCESS · FIRMWARE · DISPLAY ASSETS</span>
               </article>
             </div>
           </div>
